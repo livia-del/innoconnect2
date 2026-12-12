@@ -1,0 +1,106 @@
+#step2 [hidden] { display: none !important; }
+#step2 h3:focus { outline: none; }
+.personality-intro { max-width: 720px; }
+.personality-intro h3 { margin: 12px 0; }
+.personality-intro p { line-height: 1.8; }
+.personality-intro ul {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  padding-left: 1.2em;
+  margin: 24px 0;
+}
+.personality-meter {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 10px;
+  color: var(--accent);
+}
+.personality-meter progress {
+  grid-column: 1 / -1;
+  width: 100%;
+  height: 6px;
+  appearance: none;
+  border: 0;
+  background: var(--line);
+  accent-color: var(--accent);
+  border-radius: 8px;
+  overflow: hidden;
+}
+.personality-meter progress::-webkit-progress-bar { background: var(--line); }
+.personality-meter progress::-webkit-progress-value { background: var(--accent); }
+.personality-meter progress::-moz-progress-bar { background: var(--accent); }
+.personality-view { animation: personality-enter .22s ease-out; }
+@keyframes personality-enter { from { opacity: 0; translate: 0 4px; } to { opacity: 1; translate: 0 0; } }
+.personality-options { display: grid; gap: 10px; border: 0; padding: 0; margin: 0; min-width: 0; }
+.personality-options legend { margin: 0 0 14px; padding: 0; line-height: 1.7; }
+.personality-option.scenario-card {
+  display: grid;
+  grid-template-columns: auto auto minmax(0, 1fr);
+  align-items: center;
+  gap: 12px;
+  min-height: 66px;
+  padding: 12px 16px;
+  text-align: left;
+  line-height: 1.65;
+  cursor: pointer;
+}
+.personality-option input { accent-color: var(--accent); margin: 0; }
+.personality-option:focus-within { outline: 2px solid var(--accent); outline-offset: 2px; }
+.personality-option strong, .personality-option strong + span { display: block; }
+.personality-key, .personality-code, .personality-device-icon, .personality-adjustment { color: var(--accent); }
+.personality-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 24px; }
+.personality-actions .primary-btn { margin-inline-start: auto; }
+.personality-actions button:disabled { opacity: .45; cursor: default; }
+.personality-hero { display: grid; grid-template-columns: 1.1fr 1fr; align-items: center; gap: 24px; }
+.personality-hero h3 { margin: 4px 0 10px; }
+.personality-code { display: block; font-size: clamp(1.3rem, 3vw, 2rem); letter-spacing: .14em; }
+.personality-image {
+  aspect-ratio: 4 / 3;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  overflow: hidden;
+}
+.personality-image img { width: 100%; height: 100%; display: block; object-fit: contain; }
+.personality-placeholder { display: grid; height: 100%; place-content: center; gap: 4px; text-align: center; }
+.personality-placeholder span { color: var(--accent); font-size: 2.5rem; }
+.personality-block { margin-top: 26px; padding-top: 16px; border-top: 1px solid var(--line); }
+.personality-block h4 { margin: 0 0 14px; }
+.personality-ratios { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.personality-ratio-labels { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 4px 8px; margin: 6px 0; font-size: .82rem; }
+.personality-ratio-track { display: flex; height: 8px; overflow: hidden; border-radius: 4px; background: #4c5958; }
+.personality-ratio-track span { background: var(--accent); }
+.personality-needs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin: 12px 0;
+}
+.personality-needs > div { padding: 12px; border: 1px solid var(--line); border-radius: 4px; }
+.personality-needs dt { color: var(--accent); font-weight: 700; }
+.personality-needs dd { margin: 5px 0 0; line-height: 1.65; }
+.personality-device-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.personality-device.scenario-card {
+  min-height: 0;
+  padding: 14px;
+  text-align: left;
+  cursor: inherit;
+  transform: none;
+}
+.personality-device h5 { margin: 4px 0 8px; font-size: .98rem; }
+.personality-device p { margin: 0 0 4px; line-height: 1.6; }
+.personality-device-icon { font-size: 1.45rem; }
+.personality-device .personality-adjustment { margin-top: 8px; font-weight: 600; }
+.personality-disclaimer { margin-top: 16px; font-size: .78rem; line-height: 1.7; }
+
+@media (max-width: 600px) {
+  .personality-intro ul, .personality-hero, .personality-needs,
+  .personality-ratios, .personality-device-grid { grid-template-columns: minmax(0, 1fr); }
+  .personality-option.scenario-card { gap: 8px; padding: 10px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .personality-view { animation: none; }
+}

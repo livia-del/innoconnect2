@@ -4,12 +4,14 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
   <title>NOIR SPACE｜智慧廚房空間規劃</title>
-  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="style.css?v=booking-form-1" />
+  <link rel="stylesheet" href="personality/quiz.css?v=2" />
+  <link rel="stylesheet" href="style-explorer/style.css?v=compact-results" />
 </head>
 <body>
   <header class="site-header">
     <a class="brand" href="#home" aria-label="NOIR SPACE 首頁"><span class="brand-mark">N</span><span>NOIR SPACE<small>INTERIOR INTELLIGENCE</small></span></a>
-    <nav class="nav"><a href="#experience">體驗流程</a><a href="#about">設計理念</a><button id="myPlansBtn" class="nav-plan">我的方案 <span id="savedCount">0</span></button></nav>
+    <nav class="nav"><a href="#experience">體驗流程</a><a href="#about">設計理念</a></nav>
   </header>
   <main id="home">
     <section class="hero">
@@ -17,46 +19,169 @@
       <div class="hero-visual"><img src="assets/kitchen.svg" alt="現代多功能廚房概念圖"/><div class="floating-label"><span class="dot"></span> 為每一種生活，留一個位置</div></div>
     </section>
     <section class="intro" id="about"><span>01 / OUR PHILOSOPHY</span><h2>好的空間，應該適應你的生活。<br><em>而不是讓生活遷就空間。</em></h2><p>我們透過生活情境與空間需求分析，打造兼顧工作、料理、收納與相處的多功能廚房提案。</p></section>
-    <section class="experience" id="experience"><div class="section-heading"><div><div class="eyebrow">02 / YOUR JOURNEY</div><h2>找到你的理想廚房</h2><p>跟著簡單的步驟，讓空間更貼近你。</p></div><div class="step-counter">STEP <strong id="stepCurrent">01</strong> / 06</div></div>
-      <div class="stepper" aria-label="規劃步驟"><div class="step active" data-step="1"><b>01</b><span>生活情境</span></div><div class="step" data-step="2"><b>02</b><span>生活習慣</span></div><div class="step" data-step="3"><b>03</b><span>型態標籤</span></div><div class="step" data-step="4"><b>04</b><span>日常情境</span></div><div class="step" data-step="5"><b>05</b><span>方案配置</span></div><div class="step" data-step="6"><b>06</b><span>我的方案</span></div></div>
-      <div class="panel" id="step1"><div class="panel-top"><span class="pill">STEP 01</span><h3>想像一下，你希望在廚房做什麼？</h3><p>選擇符合你的生活情境（可複選），並用箭頭調整需求的優先順序。</p></div><div id="scenarioCards" class="scenario-grid"></div><div class="hint">✦ 越前面的情境，會在推薦方案中獲得更高優先權。</div>
-        <div class="daily-custom">
-          <label for="dailyCustomNeeds">補充你的空間需求 <span>選填</span></label>
-          <p id="dailyCustomHint">可以補充卡片未涵蓋的使用習慣、設備或空間困擾。這段內容會出現在你的方案中。</p>
-          <textarea id="dailyCustomNeeds" rows="4" aria-describedby="dailyCustomHint" placeholder="例如：希望咖啡機和氣炸鍋有固定位置，也想保留能兩人一起備餐的檯面。"></textarea>
+    <section class="experience" id="experience"><div class="section-heading"><div><div class="eyebrow">02 / YOUR JOURNEY</div><h2>找到你的理想廚房</h2><p>跟著簡單的步驟，讓空間更貼近你。</p></div><div class="step-counter">STEP <strong id="stepCurrent">01</strong> / 04</div></div>
+      <div class="stepper" aria-label="規劃步驟"><div class="step active" data-step="1"><b>01</b><span>房屋基本資料</span></div><div class="step" data-step="2"><b>02</b><span>居家生活人格探索</span></div><div class="step" data-step="3"><b>03</b><span>風格探索</span></div><div class="step" data-step="4"><b>04</b><span>3D 空間預覽</span></div></div>
+      <section class="panel" id="step1" aria-labelledby="homeBasicTitle">
+        <div class="panel-top">
+          <span class="pill">STEP 01</span>
+          <h3 id="homeBasicTitle">填寫房屋基本資料</h3>
+          <p>填寫目前或預計入住的住宅條件，完成探索後可一起查看。</p>
+        </div>
+        <form id="homeBasics">
+          <div class="form-grid">
+            <div class="field">
+              <label for="area">房屋室內坪數</label>
+              <input id="area" name="area" type="number" min="0.1" step="any" inputmode="decimal" placeholder="例如 25（坪）">
+            </div>
+            <div class="field">
+              <label for="homeType">住宅類型</label>
+              <select id="homeType" name="homeType">
+                <option value="">請選擇</option><option>公寓</option><option>電梯大樓</option><option>透天厝</option><option>其他</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="occupants">居住人數</label>
+              <input id="occupants" name="occupants" type="number" min="1" step="1" inputmode="numeric" placeholder="例如 3">
+            </div>
+          </div>
+          <div class="field home-notes">
+            <label for="homeNotes">補充說明（選填）</label>
+            <textarea id="homeNotes" name="homeNotes" rows="3" placeholder="例如最近準備搬家，希望增加廚房收納"></textarea>
+          </div>
+          <div class="field home-floor-plan">
+            <label for="floorPlan">上傳平面設計圖（選填）</label>
+            <input id="floorPlan" type="file" accept=".jpg,.jpeg,.png,.webp,.pdf,image/jpeg,image/png,image/webp,application/pdf" aria-describedby="floorPlanHint">
+            <small id="floorPlanHint">支援 JPG、PNG、WebP、PDF。檔案只在目前頁面預覽，重新整理後需再選取。</small>
+            <p id="floorPlanStatus" role="status" hidden></p>
+            <div id="floorPlanPreview" hidden>
+              <img id="floorPlanImage" alt="上傳的平面設計圖" hidden>
+              <a id="floorPlanLink" class="secondary-btn" target="_blank" rel="noopener" hidden>在新分頁開啟 PDF ↗</a>
+              <button id="removeFloorPlan" class="secondary-btn" type="button">移除平面圖</button>
+            </div>
+          </div>
+        </form>
+      </section>
+      <section class="panel hidden" id="step2" aria-label="居家生活人格探索">
+        <div class="panel-top"><span class="pill">STEP 02</span></div>
+        <div id="personalityIntro" class="personality-intro">
+          <h3 tabindex="-1">探索你的居家生活人格</h3>
+          <p><strong>每一種生活方式，都值得一個專屬的家。</strong></p>
+          <p>透過 16 道生活情境題，探索你的辦公習慣、料理需求、空間互動與收納偏好，找出最適合你的居家生活人格與空間配置。</p>
+          <ul>
+            <li>16 道生活情境題</li>
+            <li>4 大生活分析維度</li>
+            <li>16 種居家生活人格</li>
+            <li>個人化廚具與空間機能推薦</li>
+          </ul>
+          <button class="primary-btn" type="button">開始探索</button>
+        </div>
+        <div id="personalityContent" hidden></div>
+      </section>
+      <div class="panel hidden" id="step3">
+        <div class="panel-top"><span class="pill">STEP 03</span><h3>個人化居家風格探索</h3></div>
+        <div class="style-explorer">
+          <section id="game" class="game" aria-labelledby="game-title">
+            <header class="game-heading">
+              <h4 id="game-title">選擇你較喜歡的風格</h4>
+              <div class="progress">
+                <span id="round" aria-live="polite"></span>
+                <progress id="progress" aria-label="比較進度"></progress>
+              </div>
+            </header>
+            <p id="status" class="status" role="status">正在準備第一組比較圖片…</p>
+            <div id="choices" class="choices" aria-label="室內設計比較"></div>
+            <button id="retry" class="action" type="button" hidden>重試載入</button>
+            <a id="reload-explorer" class="action" href="?explorer=2#step3" hidden>重新載入遊戲</a>
+            <noscript>請啟用 JavaScript 以開始探索。</noscript>
+          </section>
+          <section id="results" class="results" aria-labelledby="results-title" hidden>
+            <h4 id="results-title" tabindex="-1">透過篩選，你偏好的風格是……</h4>
+            <div id="recommendations" class="recommendations"></div>
+            <div class="actions">
+              <button id="restart" class="action primary" type="button">重新探索</button>
+            </div>
+          </section>
         </div>
       </div>
-      <div class="panel hidden" id="step2"><div class="panel-top"><span class="pill">STEP 02</span><h3>多了解一點你的日常</h3><p>這些資訊能幫助我們做出更貼近現實條件的配置建議。</p></div><div class="form-grid"><div class="field"><label for="area">住家坪數</label><select id="area"><option value="20坪以下">20 坪以下</option><option selected value="20–30坪">20–30 坪</option><option value="30坪以上">30 坪以上</option></select></div><div class="field"><label for="layout">廚房格局</label><select id="layout"><option value="開放式">開放式</option><option value="一字型">一字型</option><option value="L型">L 型</option><option value="封閉式">封閉式</option><option value="不確定">還不確定</option></select></div><div class="field"><label for="workDays">每週在家工作天數 <strong id="workDaysValue">3 天</strong></label><input id="workDays" type="range" min="0" max="7" value="3" /></div><div class="field"><label for="kitchenHours">每天待在廚房的時間 <strong id="kitchenHoursValue">1.5 小時</strong></label><input id="kitchenHours" type="range" min="0.5" max="5" step="0.5" value="1.5" /></div><div class="field"><label for="cooking">料理習慣</label><select id="cooking"><option value="簡單料理">簡單料理為主</option><option value="經常開火">經常開火與熱炒</option><option value="幾乎不開火">幾乎不開火</option></select></div><div class="field"><label for="style">喜歡的風格</label><select id="style"><option value="溫暖木質">溫暖木質</option><option value="極簡現代">極簡現代</option><option value="日系自然">日系自然</option><option value="輕奢質感">輕奢質感</option></select></div></div><fieldset class="field-set"><legend>你目前最想解決的問題（可複選）</legend><div id="painPoints" class="chip-group"></div></fieldset><div class="field upload"><label for="floorPlan">上傳廚房平面圖 <span>選填</span></label><input id="floorPlan" type="file" accept="image/png,image/jpeg,application/pdf"/><small id="fileName">支援 JPG、PNG、PDF；目前僅記錄檔名，不會自動判讀平面圖。</small></div></div>
-      <div class="panel hidden" id="step3"><div class="panel-top"><span class="pill">STEP 03</span><h3>你的生活型態輪廓</h3><p>根據你填寫的資料，整理出你的空間需求標籤。</p></div><div class="profile"><div class="profile-icon">✳</div><div><div class="profile-kicker">YOUR LIFESTYLE</div><h3 id="profileTitle">專注工作型 · 輕料理生活</h3><p id="profileText"></p><div id="profileTags" class="chip-group tags"></div></div></div><div class="insight"><strong>設計洞察</strong><p id="insightText"></p></div></div>
-      <section class="panel hidden" id="step4" aria-labelledby="dailyScenarioHeading">
+      <section class="panel hidden" id="step4" aria-labelledby="modelTitle">
         <div class="panel-top">
           <span class="pill">STEP 04</span>
-          <div class="eyebrow daily-eyebrow">YOUR DAILY SCENARIOS</div>
-          <h3 id="dailyScenarioHeading">探索你的日常情境</h3>
-          <p>哪些情境經常出現在你的生活中？請選擇最符合你的日常情境，可複選。</p>
+          <h3 id="modelTitle">3D 空間預覽</h3>
+          <p>拖曳旋轉模型、縮放畫面，或切換到不同房間的視角。</p>
         </div>
-        <div id="dailyScenarioCards" class="daily-grid" role="group" aria-label="日常情境"></div>
-        <div class="daily-actions">
-          <button type="button" id="dailyNone" class="daily-option" aria-pressed="false">
-            <span class="daily-check" aria-hidden="true"></span>以上情境皆不符合
-          </button>
-          <p id="dailyCount" role="status">已選取 0 個情境</p>
-          <button type="button" id="dailyClear" class="daily-option" disabled>清除選取</button>
-        </div>
-        <section class="daily-needs" aria-labelledby="dailyNeedsHeading">
-          <div class="eyebrow">YOUR SPACE NEEDS</div>
-          <h4 id="dailyNeedsHeading">你的情境需求標籤</h4>
-          <div id="dailyNeeds" aria-live="polite" aria-atomic="true"></div>
+        <p class="model-note">這是既有的概念住宅模型。上傳的平面圖可供對照，目前不會自動轉成 3D。</p>
+        <details id="modelFloorPlan" class="model-floor-plan" hidden>
+          <summary>查看上傳的平面圖</summary>
+          <img id="modelFloorPlanImage" alt="上傳的平面設計圖" hidden>
+          <a id="modelFloorPlanLink" class="secondary-btn" target="_blank" rel="noopener" hidden>在新分頁開啟 PDF ↗</a>
+        </details>
+        <iframe id="modelFrame" class="model-frame" title="可旋轉的 3D 概念住宅" data-src="3d/index.html?embedded=1"></iframe>
+        <p class="model-note"><a href="3d/index.html" target="_blank" rel="noopener">在新分頁開啟 3D 模型 ↗</a></p>
+        <div id="explorationSummary" role="region" aria-label="探索摘要" hidden></div>
+        <section class="store-booking" aria-labelledby="storeBookingTitle">
+          <h4 id="storeBookingTitle">預約實體門市參觀</h4>
+          <p>填寫門市與希望到店的日期，即可整理預約資料。請將資料提供給門市，等候確認到店時段。</p>
+          <form id="bookingForm">
+            <div class="form-grid">
+              <div class="field">
+                <label for="bookingStore">希望前往的門市</label>
+                <select id="bookingStore" name="store" required>
+                  <option value="">請選擇門市</option>
+                  <option data-phone="tel:+886225016901">店面 1</option>
+                  <option data-phone="tel:+88633010691">店面 2</option>
+                  <option data-phone="tel:+88632877719">店面 3</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="bookingName">稱呼</label>
+                <input id="bookingName" name="name" type="text" autocomplete="name" required>
+              </div>
+              <div class="field">
+                <label for="bookingEmail">電子郵件</label>
+                <input id="bookingEmail" name="email" type="email" autocomplete="email" required>
+              </div>
+              <div class="field">
+                <label for="bookingDate">希望諮詢日期</label>
+                <input id="bookingDate" name="date" type="date" required>
+              </div>
+            </div>
+            <button type="submit" class="primary-btn" disabled>整理預約資料</button>
+          </form>
+          <div id="bookingDraft" class="field" hidden>
+            <label for="bookingDetails">預約資料摘要</label>
+            <textarea id="bookingDetails" rows="5" readonly></textarea>
+            <p>資料尚未送出。你可以複製摘要到官方客服表單的服務內容欄，或直接致電門市。</p>
+            <div class="store-booking-actions">
+              <a class="primary-btn" href="https://www.tayakitchen.com.tw/%E5%AE%A2%E6%9C%8D%E4%B8%AD%E5%BF%83" target="_blank" rel="noopener noreferrer">前往官方客服中心 ↗</a>
+              <a id="bookingPhone" class="secondary-btn">致電所選門市</a>
+            </div>
+          </div>
         </section>
       </section>
-      <div class="panel hidden" id="step5"><div class="panel-top"><span class="pill">STEP 05</span><h3>為你推薦的 3 種空間提案</h3><p>依據需求優先順序產生概念方案，可點選查看設計重點。</p></div><div id="planChoices" class="plan-choices" role="group" aria-label="切換預覽方案"></div><section class="space-preview" aria-label="互動空間格局預覽"><div class="preview-heading"><div><div class="eyebrow">INTERACTIVE FLOOR PLAN / 2D</div><h3>完整空間格局預覽</h3><p>切換方案，查看各區位置、主要動線及生活情境配置。</p></div><div class="preview-controls"><button class="view-action" id="zoomOut" type="button" aria-label="縮小平面圖">−</button><button class="view-action" id="zoomReset" type="button">重設</button><button class="view-action" id="zoomIn" type="button" aria-label="放大平面圖">＋</button></div></div><div class="preview-body"><div class="floorplan-wrap"><div id="floorplan" class="floorplan" role="img" aria-label="廚房完整概念格局圖"></div></div><aside class="preview-aside"><span class="floor-plan-id">DESIGN CONCEPT / 01</span><h4 id="layoutTitle" aria-live="polite">空間分區概念</h4><p id="layoutDescription">選取推薦方案即可查看格局</p><div id="layoutLegend" class="layout-legend"></div><a class="three-launch" href="3d/index.html">↗ 開啟 3D 住宅示意</a><p class="floor-disclaimer">三個方案共用同一個 3D 示意模型。</p><p class="floor-disclaimer">概念平面圖示意，非按比例之施工圖。現場尺寸、排煙、水電與安全規範需經專業確認。</p></aside></div></section><h4 class="compare-plans-heading">比較三個方案</h4><div id="recommendations" class="recommendation-grid"></div><div class="caution">提醒：以下為前端規則式概念推薦，並非真正的 AI 建築分析或施工圖；油煙、管線、通風、逃生動線與設備安全距離，仍須由專業人員現場確認。</div></div>
-      <div class="panel hidden" id="step6"><div class="panel-top"><span class="pill">STEP 06</span><h3>我的專屬生活提案</h3><p>讓你的生活想像，成為下一步的設計方向。</p></div><div id="finalPlan"></div><div id="finalNeedTags"></div><section class="comparison-section" aria-label="改造前後設計對比"><div class="eyebrow">BEFORE & AFTER / DESIGN COMPARISON</div><h3>改造前後・空間設計對比</h3><p class="compare-intro">左側為改造前的概念示意（非真實舊屋資料）；右側為你選擇的目前方案。你可以上傳原始設計圖片取代左側示意。</p><div class="comparison-grid"><article class="compare-card"><div class="compare-label">BEFORE <span>原始設計</span></div><div class="compare-visual" id="beforeVisual" aria-label="舊配置示意圖"></div><div class="compare-tools"><label for="beforeUpload" class="secondary-btn upload-before">上傳原始設計圖片</label><input id="beforeUpload" type="file" accept="image/jpeg,image/png,image/webp"/><button class="secondary-btn" id="resetBefore" type="button">還原示意圖</button></div><small id="beforeNote">目前顯示假設性舊配置示意，並非你的實際舊設計。</small></article><article class="compare-card"><div class="compare-label">AFTER <span>目前選定方案</span></div><div id="finalFloorplan" class="floorplan compare-visual"></div><p id="afterDescription" class="compare-summary"></p></article></div><p class="compare-footnote">設計比較為概念展示，不等同實際丈量、施工圖或改造效果保證。上傳圖片僅於本次瀏覽期間顯示，不會傳送至伺服器。</p></section><div class="final-actions"><button id="savePlan" class="primary-btn" type="button">♡ 儲存這個方案</button><button id="exportPlan" class="secondary-btn" type="button">列印 / 儲存 PDF</button><button id="bookStore" class="secondary-btn" type="button">預約門市諮詢</button></div><p id="saveNotice" class="notice" role="status"></p></div>
       <div class="panel-actions"><button id="prevBtn" class="secondary-btn hidden" type="button">← 上一步</button><button id="nextBtn" class="primary-btn" type="button">下一步 <span>→</span></button></div>
     </section>
     <section class="bottom-banner"><span>DESIGNED AROUND YOU</span><h2>每一種生活，都值得好好安排。</h2><a href="#experience">開始我的空間旅程 ↗</a></section>
   </main>
   <footer><strong>NOIR SPACE</strong><span>讓空間回到生活的本質。</span><small>© 2026 SPACE FOR LIVING · 前端概念展示</small></footer>
-  <dialog id="savedDialog"><div class="dialog-head"><h3>我的儲存方案</h3><button id="closeSaved" aria-label="關閉">×</button></div><div id="savedList"></div></dialog>
-  <dialog id="bookingDialog"><div class="dialog-head"><h3>預約門市諮詢</h3><button id="closeBooking" aria-label="關閉">×</button></div><p class="dialog-caption">此為前端展示表單，不會送出到門市或儲存個資。</p><form id="bookingForm"><label>稱呼<input required name="name" placeholder="如何稱呼您" /></label><label>電子郵件<input required type="email" name="email" placeholder="hello@example.com" /></label><label>希望諮詢日期<input required type="date" id="bookingDate" name="date" /></label><button type="submit" class="primary-btn">建立示範預約</button><p id="bookingNotice" role="status"></p></form></dialog>
-  <script src="script.js"></script>
+  <script src="style-explorer/data.js?v=step2-2" defer></script>
+  <script src="style-explorer/game.js?v=step2-2" defer></script>
+  <script src="personality/questions.js?v=1" defer></script>
+  <script src="personality/data.js?v=1" defer></script>
+  <script src="personality/scoring.js?v=1" defer></script>
+  <script src="personality/recommendations.js?v=2" defer></script>
+  <script src="personality/quiz.js?v=4" defer></script>
+  <script src="script.js?v=booking-form-1" defer></script>
+  <script src="style-explorer/ui.js?v=compact-results" defer></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      if (document.getElementById('game').dataset.ready === 'true') return;
+      document.getElementById('status').textContent = '遊戲程式未載入，請重新載入遊戲。';
+      const reload = document.getElementById('reload-explorer');
+      const url = new URL(location.href);
+      url.searchParams.set('explorer', Date.now());
+      url.hash = 'step3';
+      reload.href = url.href;
+      reload.hidden = false;
+    });
+  </script>
 </body></html>
