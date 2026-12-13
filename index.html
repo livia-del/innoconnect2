@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
   <title>NOIR SPACE｜智慧廚房空間規劃</title>
-  <link rel="stylesheet" href="style.css?v=booking-dialog-1" />
+  <link rel="stylesheet" href="style.css?v=back-to-step1" />
   <link rel="stylesheet" href="personality/quiz.css?v=3" />
   <link rel="stylesheet" href="style-explorer/style.css?v=compact-results" />
 </head>
@@ -24,7 +24,7 @@
       <section class="panel" id="step1" aria-labelledby="homeBasicTitle">
         <div class="panel-top">
           <span class="pill">STEP 01</span>
-          <h3 id="homeBasicTitle">填寫房屋基本資料</h3>
+          <h3 id="homeBasicTitle" tabindex="-1">填寫房屋基本資料</h3>
           <p>填寫目前或預計入住的住宅條件，完成探索後可一起查看。</p>
         </div>
         <form id="homeBasics">
@@ -122,7 +122,7 @@
           <button id="bookStore" class="primary-btn" type="button" aria-haspopup="dialog" disabled>預約門市諮詢</button>
         </div>
       </section>
-      <div class="panel-actions"><button id="prevBtn" class="secondary-btn hidden" type="button">← 上一步</button><button id="nextBtn" class="primary-btn" type="button">下一步 <span>→</span></button></div>
+      <div class="panel-actions"><button id="prevBtn" class="secondary-btn hidden" type="button">← 上一步</button><button id="firstBtn" class="secondary-btn" type="button">回到 Step 1</button><button id="nextBtn" class="primary-btn" type="button">下一步 <span>→</span></button></div>
     </section>
     <section class="bottom-banner"><span>DESIGNED AROUND YOU</span><h2>每一種生活，都值得好好安排。</h2><a href="#experience">開始我的空間旅程 ↗</a></section>
   </main>
@@ -137,6 +137,14 @@
       <label>稱呼<input id="bookingName" required name="name" autocomplete="name" placeholder="如何稱呼您" autofocus></label>
       <label>電子郵件<input required type="email" name="email" autocomplete="email" placeholder="hello@example.com"></label>
       <label>希望諮詢日期<input required type="date" id="bookingDate" name="date"></label>
+      <label>希望前往的店家
+        <select name="store" required>
+          <option value="">請選擇店家</option>
+          <option>店家 1</option>
+          <option>店家 2</option>
+          <option>店家 3</option>
+        </select>
+      </label>
       <button type="submit" class="primary-btn">建立示範預約</button>
       <p id="bookingNotice" role="status" hidden></p>
     </form>
@@ -148,7 +156,7 @@
   <script src="personality/scoring.js?v=1" defer></script>
   <script src="personality/recommendations.js?v=2" defer></script>
   <script src="personality/quiz.js?v=4" defer></script>
-  <script src="script.js?v=booking-dialog-1" defer></script>
+  <script src="script.js?v=back-to-step1" defer></script>
   <script src="style-explorer/ui.js?v=compact-results" defer></script>
   <script>
     document.addEventListener('DOMContentLoaded', () => {

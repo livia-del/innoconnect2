@@ -208,6 +208,11 @@ basics.addEventListener('submit', event => {
   if (state.step === 1 && basics.reportValidity()) go(2);
 });
 $('prevBtn').addEventListener('click', () => go(state.step - 1));
+$('firstBtn').addEventListener('click', () => {
+  history.replaceState(null, '', '#experience');
+  go(1);
+  $('homeBasicTitle').focus({ preventScroll: true });
+});
 $('nextBtn').addEventListener('click', () => {
   if (state.step === 1) basics.requestSubmit();
   if (state.step === 3) {
@@ -269,7 +274,8 @@ bookingForm.addEventListener('input', () => {
 });
 bookingForm.addEventListener('submit', event => {
   event.preventDefault();
-  bookingNotice.textContent = '已完成示範表單，資料未送出。';
+  const store = bookingForm.elements.store.value;
+  bookingNotice.textContent = `已完成${store}的示範表單，資料未送出。`;
   bookingNotice.hidden = false;
 });
 bookingButton.disabled = false;
