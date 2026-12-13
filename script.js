@@ -248,7 +248,8 @@ window.addEventListener('hashchange', () => {
 });
 
 const bookingForm = $('bookingForm');
-const bookingDraft = $('bookingDraft');
+const bookingDialog = $('bookingDialog');
+const bookingNotice = $('bookingNotice');
 const bookingDate = $('bookingDate');
 const bookingToday = new Date();
 bookingDate.min = [
@@ -256,25 +257,19 @@ bookingDate.min = [
   String(bookingToday.getDate()).padStart(2, '0'),
 ].join('-');
 
-bookingForm.addEventListener('input', () => {
-  bookingDraft.hidden = true;
-  $('bookingDetails').value = '';
-  $('bookingPhone').removeAttribute('href');
+const bookingButton = $('bookStore');
+bookingButton.addEventListener('click', () => bookingDialog.showModal());
+$('closeBooking').addEventListener('click', () => bookingDialog.close());
+bookingDialog.addEventListener('close', () => {
+  bookingForm.reset();
+  bookingNotice.hidden = true;
 });
-
+bookingForm.addEventListener('input', () => {
+  bookingNotice.hidden = true;
+});
 bookingForm.addEventListener('submit', event => {
   event.preventDefault();
-  const { store, name, email, date } = Object.fromEntries(new FormData(bookingForm));
-  $('bookingDetails').value = [
-    '你好，我想預約參觀實體門市。',
-    `門市：${store}`,
-    `稱呼：${name.trim()}`,
-    `電子郵件：${email}`,
-    `希望到店日期：${date}`,
-  ].join('\n');
-  $('bookingPhone').href = $('bookingStore').selectedOptions[0].dataset.phone;
-  bookingDraft.hidden = false;
-  $('bookingDetails').focus();
-  $('bookingDetails').select();
+  bookingNotice.textContent = '已完成示範表單，資料未送出。';
+  bookingNotice.hidden = false;
 });
-bookingForm.querySelector('button[type="submit"]').disabled = false;
+bookingButton.disabled = false;

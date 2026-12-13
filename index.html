@@ -4,8 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
   <title>NOIR SPACE｜智慧廚房空間規劃</title>
-  <link rel="stylesheet" href="style.css?v=booking-form-1" />
-  <link rel="stylesheet" href="personality/quiz.css?v=2" />
+  <link rel="stylesheet" href="style.css?v=booking-dialog-1" />
+  <link rel="stylesheet" href="personality/quiz.css?v=3" />
   <link rel="stylesheet" href="style-explorer/style.css?v=compact-results" />
 </head>
 <body>
@@ -118,51 +118,29 @@
         <iframe id="modelFrame" class="model-frame" title="可旋轉的 3D 概念住宅" data-src="3d/index.html?embedded=1"></iframe>
         <p class="model-note"><a href="3d/index.html" target="_blank" rel="noopener">在新分頁開啟 3D 模型 ↗</a></p>
         <div id="explorationSummary" role="region" aria-label="探索摘要" hidden></div>
-        <section class="store-booking" aria-labelledby="storeBookingTitle">
-          <h4 id="storeBookingTitle">預約實體門市參觀</h4>
-          <p>填寫門市與希望到店的日期，即可整理預約資料。請將資料提供給門市，等候確認到店時段。</p>
-          <form id="bookingForm">
-            <div class="form-grid">
-              <div class="field">
-                <label for="bookingStore">希望前往的門市</label>
-                <select id="bookingStore" name="store" required>
-                  <option value="">請選擇門市</option>
-                  <option data-phone="tel:+886225016901">店面 1</option>
-                  <option data-phone="tel:+88633010691">店面 2</option>
-                  <option data-phone="tel:+88632877719">店面 3</option>
-                </select>
-              </div>
-              <div class="field">
-                <label for="bookingName">稱呼</label>
-                <input id="bookingName" name="name" type="text" autocomplete="name" required>
-              </div>
-              <div class="field">
-                <label for="bookingEmail">電子郵件</label>
-                <input id="bookingEmail" name="email" type="email" autocomplete="email" required>
-              </div>
-              <div class="field">
-                <label for="bookingDate">希望諮詢日期</label>
-                <input id="bookingDate" name="date" type="date" required>
-              </div>
-            </div>
-            <button type="submit" class="primary-btn" disabled>整理預約資料</button>
-          </form>
-          <div id="bookingDraft" class="field" hidden>
-            <label for="bookingDetails">預約資料摘要</label>
-            <textarea id="bookingDetails" rows="5" readonly></textarea>
-            <p>資料尚未送出。你可以複製摘要到官方客服表單的服務內容欄，或直接致電門市。</p>
-            <div class="store-booking-actions">
-              <a class="primary-btn" href="https://www.tayakitchen.com.tw/%E5%AE%A2%E6%9C%8D%E4%B8%AD%E5%BF%83" target="_blank" rel="noopener noreferrer">前往官方客服中心 ↗</a>
-              <a id="bookingPhone" class="secondary-btn">致電所選門市</a>
-            </div>
-          </div>
-        </section>
+        <div class="store-booking">
+          <button id="bookStore" class="primary-btn" type="button" aria-haspopup="dialog" disabled>預約門市諮詢</button>
+        </div>
       </section>
       <div class="panel-actions"><button id="prevBtn" class="secondary-btn hidden" type="button">← 上一步</button><button id="nextBtn" class="primary-btn" type="button">下一步 <span>→</span></button></div>
     </section>
     <section class="bottom-banner"><span>DESIGNED AROUND YOU</span><h2>每一種生活，都值得好好安排。</h2><a href="#experience">開始我的空間旅程 ↗</a></section>
   </main>
   <footer><strong>NOIR SPACE</strong><span>讓空間回到生活的本質。</span><small>© 2026 SPACE FOR LIVING · 前端概念展示</small></footer>
+  <dialog id="bookingDialog" aria-labelledby="bookingTitle" aria-describedby="bookingCaption">
+    <div class="dialog-head">
+      <h3 id="bookingTitle">預約門市諮詢</h3>
+      <button id="closeBooking" type="button" aria-label="關閉預約視窗">×</button>
+    </div>
+    <p id="bookingCaption" class="dialog-caption">此為前端展示表單，不會送出到門市或儲存資料。</p>
+    <form id="bookingForm" method="dialog">
+      <label>稱呼<input id="bookingName" required name="name" autocomplete="name" placeholder="如何稱呼您" autofocus></label>
+      <label>電子郵件<input required type="email" name="email" autocomplete="email" placeholder="hello@example.com"></label>
+      <label>希望諮詢日期<input required type="date" id="bookingDate" name="date"></label>
+      <button type="submit" class="primary-btn">建立示範預約</button>
+      <p id="bookingNotice" role="status" hidden></p>
+    </form>
+  </dialog>
   <script src="style-explorer/data.js?v=step2-2" defer></script>
   <script src="style-explorer/game.js?v=step2-2" defer></script>
   <script src="personality/questions.js?v=1" defer></script>
@@ -170,7 +148,7 @@
   <script src="personality/scoring.js?v=1" defer></script>
   <script src="personality/recommendations.js?v=2" defer></script>
   <script src="personality/quiz.js?v=4" defer></script>
-  <script src="script.js?v=booking-form-1" defer></script>
+  <script src="script.js?v=booking-dialog-1" defer></script>
   <script src="style-explorer/ui.js?v=compact-results" defer></script>
   <script>
     document.addEventListener('DOMContentLoaded', () => {

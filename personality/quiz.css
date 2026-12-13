@@ -57,14 +57,13 @@
 .personality-hero h3 { margin: 4px 0 10px; }
 .personality-code { display: block; font-size: clamp(1.3rem, 3vw, 2rem); letter-spacing: .14em; }
 .personality-image {
-  aspect-ratio: 4 / 3;
   background: var(--bg);
   border: 1px solid var(--line);
   border-radius: 4px;
   overflow: hidden;
 }
-.personality-image img { width: 100%; height: 100%; display: block; object-fit: contain; }
-.personality-placeholder { display: grid; height: 100%; place-content: center; gap: 4px; text-align: center; }
+.personality-image img { width: 100%; height: auto; display: block; object-fit: contain; }
+.personality-placeholder { display: grid; aspect-ratio: 4 / 3; place-content: center; gap: 4px; text-align: center; }
 .personality-placeholder span { color: var(--accent); font-size: 2.5rem; }
 .personality-block { margin-top: 26px; padding-top: 16px; border-top: 1px solid var(--line); }
 .personality-block h4 { margin: 0 0 14px; }

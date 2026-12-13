@@ -189,20 +189,11 @@ html{background:#101516}body{background:#101516!important;color:#f1eee6!importan
 @media print { .model-frame, .model-floor-plan, .model-note { display: none !important; } }
 
 .store-booking { margin-top: 28px; padding-top: 20px; border-top: 1px solid var(--line); }
-.store-booking h4 { margin: 0 0 8px; }
-.store-booking p { margin: 0; line-height: 1.7; }
-#bookingForm .form-grid { margin: 16px 0; }
-#bookingForm input[type="text"], #bookingForm input[type="email"], #bookingForm input[type="date"],
-#bookingDetails {
-  width: 100%;
-  min-width: 0;
-  border: 1px solid var(--line);
-  border-radius: 4px;
-  background: var(--bg);
-  color: var(--ink);
-  font: inherit;
-  padding: 12px;
-}
-#bookingDraft { margin-top: 18px; }
-.store-booking-actions { display: flex; flex-wrap: wrap; gap: 10px; }
-@media print { .store-booking { display: none !important; } }
+#bookingDialog .dialog-head h3 { margin: 0 12px 0 0; font-family: 'Noto Serif TC', serif; }
+#closeBooking { border: 1px solid var(--line); border-radius: 7px; min-width: 38px; min-height: 38px; cursor: pointer; }
+#bookingForm { display: grid; gap: 14px; }
+#bookingForm label { display: grid; gap: 6px; font-weight: 700; }
+#bookingForm input { min-width: 0; width: 100%; border: 1px solid var(--line); border-radius: 6px; padding: 10px; font: inherit; }
+#bookingForm input:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+#bookingNotice { margin: 0; color: var(--accent); }
+@media print { .store-booking, #bookingDialog { display: none !important; } }
