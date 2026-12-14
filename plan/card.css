@@ -1,0 +1,11 @@
+.plan-share { display: flex; flex-wrap: wrap; align-items: center; gap: 24px; margin-top: 20px; }
+.plan-share h4 { margin: 0 0 12px; }
+.plan-share .secondary-btn { display: inline-flex; }
+.plan-qr { margin: 0; text-align: center; }
+.plan-qr img { display: block; max-width: 100%; height: auto; }
+.plan-qr figcaption { color: var(--muted); font-size: .8rem; margin-top: 8px; }
+.card-page { max-width: 1200px; margin: auto; padding: 20px 16px; }
+.card-page-header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 16px; }
+.card-page-header h1 { font-size: clamp(1.25rem, 4vw, 1.8rem); margin: 0; }
+.plan-card-image { display: block; width: 100%; height: auto; }
+@media print { .plan-share, .card-page-header { display: none !important; } }

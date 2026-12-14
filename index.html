@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width,initial-scale=1" />
   <title>NOIR SPACE｜智慧廚房空間規劃</title>
   <link rel="stylesheet" href="style.css?v=back-to-step1" />
+  <link rel="stylesheet" href="plan/card.css?v=static-1" />
   <link rel="stylesheet" href="personality/quiz.css?v=3" />
   <link rel="stylesheet" href="style-explorer/style.css?v=compact-results" />
 </head>
@@ -120,6 +121,16 @@
         <div id="explorationSummary" role="region" aria-label="探索摘要" hidden></div>
         <div class="store-booking">
           <button id="bookStore" class="primary-btn" type="button" aria-haspopup="dialog" disabled>預約門市諮詢</button>
+          <div class="plan-share">
+            <div>
+              <h4>你的專屬居家方案</h4>
+              <a id="openPlanCard" class="secondary-btn" href="plan-card.html" target="_blank" rel="noopener">查看方案卡 ↗</a>
+            </div>
+            <figure class="plan-qr">
+              <img src="plan/qr-demo.png" width="180" height="180" alt="KITCHEN LAB × 大雅廚具的 QR Code 示意圖">
+              <figcaption>QR Code 示意</figcaption>
+            </figure>
+          </div>
         </div>
       </section>
       <div class="panel-actions"><button id="prevBtn" class="secondary-btn hidden" type="button">← 上一步</button><button id="firstBtn" class="secondary-btn" type="button">回到 Step 1</button><button id="nextBtn" class="primary-btn" type="button">下一步 <span>→</span></button></div>
@@ -156,7 +167,7 @@
   <script src="personality/scoring.js?v=1" defer></script>
   <script src="personality/recommendations.js?v=2" defer></script>
   <script src="personality/quiz.js?v=4" defer></script>
-  <script src="script.js?v=back-to-step1" defer></script>
+  <script src="script.js?v=static-card-1" defer></script>
   <script src="style-explorer/ui.js?v=compact-results" defer></script>
   <script>
     document.addEventListener('DOMContentLoaded', () => {
